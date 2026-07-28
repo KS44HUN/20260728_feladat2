@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motorkerékpár Nyilvántartó</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container py-4">
+    <h1 class="text-center mb-4">Motorkerékpár Nyilvántartás</h1>
+
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">Új motor hozzáadása</h5>
+          </div>
+          <div class="card-body">
+            <form id="motorForm">
+              <div class="mb-2">
+                <label for="gyarto" class="form-label">Gyártó</label>
+                <input type="text" class="form-control" id="gyarto" required placeholder="pl. Suzuki">
+              </div>
+              <div class="mb-2">
+                <label for="tipus" class="form-label">Típus</label>
+                <input type="text" class="form-control" id="tipus" required placeholder="pl. GSX-R 600">
+              </div>
+              <div class="mb-2">
+                <label for="urtartalom" class="form-label">Hengerűrtartalom (cm³)</label>
+                <input type="number" class="form-control" id="urtartalom" required placeholder="pl. 600">
+              </div>
+              <div class="mb-2">
+                <label for="kivitel" class="form-label">Kivitel</label>
+                <select class="form-select" id="kivitel" required>
+                  <option value="">Válassz kivitelt...</option>
+                  <option value="Naked">Naked</option>
+                  <option value="Gyorsasági">Gyorsasági</option>
+                  <option value="Chopper">Chopper</option>
+                  <option value="Túra">Túra</option>
+                  <option value="Enduro">Enduro</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="ar" class="form-label">Ár (Ft)</label>
+                <input type="number" class="form-control" id="ar" required placeholder="pl. 2500000">
+              </div>
+              <button type="submit" class="btn btn-success w-100">Hozzáadás a tömbhöz</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-7">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">Felvitt motorok</h5>
+            <button class="btn btn-warning btn-sm" id="elemzesGomb">Elemzés futtatása</button>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Gyártó</th>
+                    <th>Típus</th>
+                    <th>cm³</th>
+                    <th>Kivitel</th>
+                    <th>Ár (Ft)</th>
+                  </tr>
+                </thead>
+                <tbody id="motorokTabla">
+                  </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-12">
+        <div class="card shadow-sm border-info">
+          <div class="card-header bg-info text-white">
+            <h5 class="card-title mb-0">Elemzés eredményei</h5>
+          </div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush" id="eredmenyek">
+              <li class="list-group-item text-muted">Kattints az "Elemzés futtatása" gombra!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
